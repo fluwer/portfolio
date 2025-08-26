@@ -28,7 +28,7 @@ def create_project_card(project: ProjectSchema):
             # Описание проекта
             with ui.column().classes('w-1/2 p-6 text-white flex flex-1 bg-dark-blue rounded'):
                 ui.label(project.title).classes('text-2xl font-bold text-coral mb-3')
-                ui.markdown(project.description).classes('text-gray-200 mb-4 flex-grow')
+                ui.markdown(project.description).classes('text-gray-200 mb-4 flex-grow html-content')
 
                 # Технологии
                 with ui.column().classes('mb-4'):

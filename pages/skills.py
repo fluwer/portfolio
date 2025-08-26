@@ -11,18 +11,26 @@ def content():
                 skill_category('Frontend Development', [
                     ('🌐', 'HTML'),
                     ('🎨', 'CSS'),
+                    ('🗿', 'Небольшой опыт с PHP'),
                     ('🧭', 'Nicegui'),
                     ('🤖', 'Aiogram'),
                 ])
 
                 skill_category('Backend Development', [
-                    ('⚡', 'FastAPI'),
-                    ('🐘', 'PostgreSQL'),
-                    ('📦', 'MinioS3'),
+                    ('⚡', 'FastAPI/Django'),
+                    ('🐘', 'SQL | PostgreSQL/MySQL'),
+                    ('🐘', 'SQLAlchemy | SQLModel'),
+                    ('📦', 'AWS | MinioS3'),
                     ('⚗️', 'Alembic'),
                     ('📨', 'Postman'),
-                    ('🧰', 'Redis'),
-                    ('🎯', 'Celery'),
+                    ('🧰', 'Redis | Redis Pub/Sub'),
+                    ('🎯', 'Celery |  Rabbit MQ | kafka'),
+                    ('👐', 'Websockets'),
+                    ('🚦', 'Dependency Injection'),
+                    ('🔨', 'Poetry/pip/uv'),
+                    ('📩', 'FastStream'),
+                    ('🚧', 'pytest | unittest'),
+                    ('💣', 'Java | Spring Boot 3 | SDK 17 | Spring Security | Spring Data JDBC'),
                 ])
 
                 skill_category('Game Development', [
@@ -31,11 +39,16 @@ def content():
                     ('📦', 'ECS'),
                     ('🧠', 'Unity AR Foundation'),
                     ('📐', 'LibTessDotNet'),
+                    ('💥', 'PostProcessing'),
                 ])
 
                 skill_category('DevOps / Tools', [
-                    ('🐳', 'Docker'),
-                    ('🔧', 'Git'),
+                    ('🐳', 'Docker | Kubernetes'),
+                    ('🔧', 'Git | GitHub/GitLab'),
+                    ('🔧', 'CI/CD | workflow'),
+                    ('📊', 'Dozzle | Grafana'),
+                    ('✏️', 'Agile | Scrum'),
+                    ('🚗', 'n8n'),
                 ])
 
                 skill_category('Design / Media', [
@@ -47,6 +60,7 @@ def content():
                 skill_category('Programming Languages', [
                     ('🐍', 'Python'),
                     ('#️⃣', 'C#'),
+                    ('#️⃣', 'Java'),
                 ])
 
                 skill_category('Speaking Languages', [

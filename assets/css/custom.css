@@ -183,3 +183,10 @@ a {
 .custom-white-select .q-field__append .q-icon {
     color: white !important;
 }
+
+.html-content .highlight {
+    background: rgba(214, 104, 83, 0.12); /* нежный коралловый фон */
+    padding: 0 6px;
+    border-radius: 4px;
+    color: var(--color-coral);
+}
