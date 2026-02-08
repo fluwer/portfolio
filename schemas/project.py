@@ -323,4 +323,53 @@ projects = [
                   ],
                   demo_url="https://t.me/studgen_bot",
                   ),
+    ProjectSchema(title="[FRONTEND] Сайт-визитка",
+                  category=Category.WEB_APPS,
+                  description=dedent(
+                      """
+                      <span class="highlight">mirocorp</span> - Компания разработки IT решений."""),
+                  technologies="Python, Nicegui, Docker, CSS, HTML",
+                  images=
+                  [
+                      "assets/images/project11_1.jpg",
+                      "assets/images/project11_2.jpg",
+                      "assets/images/project11_3.jpg",
+                      "assets/images/project11_4.jpg",
+                  ],
+                  demo_url="https://mirocorp.ru/",
+                  ),
+    ProjectSchema(title="Самописная CRM система",
+                  category=Category.WEB_APPS,
+                  description=dedent(
+                      """
+                      <span class="highlight">IncomeCRM</span> - Самописная CRM система в области инженерных систем.
+                      
+                      Состоит из двух компонентов: backend+frontend.
+                      
+                      Закрытый доступ исходя из ролевой системы. Предоставляет:
+                      
+                      - Учет ведения проектов по воронке
+                      - Управление инвентарем
+                      - Удобную работу с клиентами
+                      - Фиксирование денежных поступлений
+                      - Управление внутренним персоналом
+                      
+                      Внешние интеграции:
+                      
+                       - Cамописный 3D редактор для разметки помещений
+                       - Марквиз
+                       - Официальный сайт incomei.ru (для обработки поступления заявок)
+                      """),
+                  technologies="Python, Nicegui, Docker, CSS, HTML, FastAPI, AWS, gunicorn, DI, "
+                               "sqlalchemy, alembic, redis, greensms, faststream",
+                  images=
+                  [
+                      "assets/images/project12_1.jpg",
+                      "assets/images/project12_2.jpg",
+                      "assets/images/project12_3.jpg",
+                      "assets/images/project12_4.jpg",
+                      "assets/images/project12_5.jpg",
+                      "assets/images/project12_6.jpg",
+                  ],
+                  ),
 ]
