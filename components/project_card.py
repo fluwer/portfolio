@@ -1,54 +1,67 @@
+from html import escape
+
 from nicegui import ui
 
+from components.gallery import gallery
+from components.link import link
 from schemas.project import ProjectSchema
+from utils.images import thumb
+
+VISIBLE_TAGS = 3
 
 
 def create_project_card(project: ProjectSchema):
-    # Основные классы для контейнера
-    container_classes = "flex flex-1 w-full"
+    with ui.element('article').classes('project-card glass lift reveal') \
+            .props('tabindex=0 role=button') \
+            .on('click', lambda: open_project(project)) \
+            .on('keydown.enter', lambda: open_project(project)):
+        with ui.element('div').classes('project-card__cover'):
+            ui.html(f'<img src="{thumb(project.images[0])}" alt="{escape(project.title)}" loading="lazy">') \
+                .classes('w-full h-full')
+            ui.html(f'<span class="material-icons">photo_library</span>{len(project.images)}') \
+                .classes('project-card__count')
 
-    with ui.card().classes('w-full bg-transparent shadow-4 border-none rounded-none'):  # shadow-4
-        with ui.row().classes(container_classes):
-            # Карусель изображений
-            with ui.column().classes('w-1/2'):
-                # Создаем карусель с анимацией, стрелками и навигацией
-                with ui.carousel(
-                        animated=True,
-                        arrows=True,
-                        navigation=True
-                ).classes('w-full').props('control-color="coral"').style('height: 400px;'):
-                    for img_src in project.images:
-                        with ui.carousel_slide().classes('p-0 bg-dark-blue').style(
-                                'height: 100%; '
-                                'display: flex; '
-                                'align-items: center; '
-                                'justify-content: center;'):
-                            ui.image(img_src).classes('max-h-full max-w-full object-contain')
+        with ui.element('div').classes('project-card__body'):
+            ui.label(project.category.value).classes('eyebrow')
+            ui.label(project.title).classes('h3')
+            ui.label(project.summary).classes('project-card__summary')
+            with ui.element('div').classes('project-card__tags'):
+                for tech in project.technologies[:VISIBLE_TAGS]:
+                    ui.label(tech).classes('chip')
+                hidden = len(project.technologies) - VISIBLE_TAGS
+                if hidden > 0:
+                    ui.label(f'+{hidden}').classes('chip')
+            ui.html('Подробнее <span class="material-icons">arrow_forward</span>').classes('project-card__more')
 
-            # Описание проекта
-            with ui.column().classes('w-1/2 p-6 text-white flex flex-1 bg-dark-blue rounded'):
-                ui.label(project.title).classes('text-2xl font-bold text-coral mb-3')
-                ui.markdown(project.description).classes('text-gray-200 mb-4 flex-grow html-content')
 
-                # Технологии
-                with ui.column().classes('mb-4'):
-                    # ui.label('Использованные технологии:').classes('font-medium text-coral mb-1')
-                    # ui.markdown(f'`{technologies}`').classes("text-sm")
-                    with ui.row().classes('gap-2 flex-wrap'):
-                        for tech in project.technologies.split(','):
-                            ui.label(tech.strip()).classes(
-                                'text-sm px-3 py-1 rounded bg-gray-800 text-white'
-                            )
+def open_project(project: ProjectSchema):
+    with ui.dialog().props('transition-show="jump-up" transition-hide="fade"').classes('project-dialog') as dialog, \
+            ui.card().classes('project-dialog__card'):
+        with ui.element('div').classes('project-dialog__top'):
+            with ui.element('div').classes('min-w-0'):
+                ui.label(project.category.value).classes('eyebrow')
+                ui.label(project.title).classes('h3 mt-1')
+            ui.button(icon='close', on_click=dialog.close).props('flat round aria-label="Закрыть"') \
+                .classes('icon-btn shrink-0')
 
-                # Кнопки
-                with ui.row().classes('gap-3'):
-                    if project.demo_url:
-                        ui.button('Демо', icon='visibility', color="flat").classes(
-                            'bg-burgundy hover:bg-coral text-white px-4 py-2'
-                        ).on('click',
-                             lambda e=None, url=project.demo_url: ui.run_javascript(f"window.open('{url}', '_blank')"))
-                    if project.source_url:
-                        ui.button('Исходный код', icon='code', color="flat").classes(
-                            'bg-coral hover:bg-burgundy text-white px-4 py-2'
-                        ).on('click', lambda e=None, url=project.source_url: ui.run_javascript(
-                            f"window.open('{url}', '_blank')"))
+        with ui.element('div').classes('project-dialog__content'):
+            gallery(project.images, project.title)
+
+            with ui.element('div').classes('project-dialog__aside'):
+                if project.links:
+                    with ui.element('div').classes('project-dialog__links'):
+                        for i, item in enumerate(project.links):
+                            with link(item.url, 'btn ' + ('btn-accent' if i == 0 else 'btn-ghost'), new_tab=True):
+                                ui.icon(item.icon)
+                                ui.label(item.label)
+                with ui.element('div'):
+                    ui.label('Стек').classes('project-dialog__label')
+                    with ui.element('div').classes('project-card__tags'):
+                        for tech in project.technologies:
+                            ui.label(tech).classes('chip chip--accent')
+                with ui.element('div'):
+                    ui.label('О проекте').classes('project-dialog__label')
+                    ui.markdown(project.description).classes('prose')
+
+    dialog.on('hide', dialog.delete)
+    dialog.open()

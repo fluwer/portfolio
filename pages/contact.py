@@ -1,56 +1,46 @@
+import json
+
 from nicegui import ui
+
+from components import icons
+from components.link import link
+from components.section import section, section_head
+from data import contacts
+
+
+def card(href: str, icon: str, label: str, value: str, *, primary: bool = False, svg: bool = True):
+    icon_html = icon if svg else f'<span class="material-icons">{icon}</span>'
+    classes = 'contact-card glass lift reveal' + (' contact-card--primary' if primary else '')
+    with link(href, classes, new_tab=href.startswith('http')):
+        ui.html(icon_html).classes('contact-card__icon')
+        ui.html('<span class="material-icons">north_east</span>').classes('contact-card__arrow')
+        with ui.element('div'):
+            if primary:
+                ui.label('Быстрее всего — в Telegram').classes('h3 mb-3')
+                ui.label('Обсудим задачу, сроки и формат работы. Обычно отвечаю в течение дня.') \
+                    .classes('muted mb-6 max-w-[36ch]')
+            ui.label(label).classes('contact-card__label')
+            ui.label(value).classes('contact-card__value')
 
 
 def content():
-    with ui.element('section').props('id=contact').classes('py-10 w-full bg-medium-blue rounded'):
-        with ui.column().classes('max-w-6xl mx-auto px-6'):
-            # Заголовок
-            with ui.column().classes('items-center w-full'):
-                ui.label('Свяжитесь со мной').classes('text-4xl font-bold text-center mb-8')
+    with section('contact'):
+        section_head('Контакты', 'Давайте сделаем что-нибудь классное')
+        with ui.element('div').classes('contact-grid'):
+            card(contacts.TELEGRAM, icons.TELEGRAM, 'Telegram', contacts.TELEGRAM_HANDLE, primary=True)
 
-            with ui.grid(columns=2).classes('w-full gap-6'):
-                # Левая колонка: Контактная информация
-                with ui.card().classes('p-6 rounded-xl bg-slate-800 text-white'):
-                    ui.label('Контактная информация').classes('text-xl font-semibold mb-4 text-white')
-                    contact_detail('email', 'Email', 'flashkoshnik@gmail.com', 'mailto:flashkoshnik@gmail.com')
-                    contact_detail('phone', 'Телефон', '+7 (999) 205-75-51', 'tel:+79992057551')
-                    contact_detail('location_on', 'Локация', 'Санкт-Петербург, Россия')
+            with ui.element('div').classes('contact-copy'):
+                card(f'mailto:{contacts.EMAIL}', 'mail', 'Email', contacts.EMAIL, svg=False)
+                # Копируем на клиенте: после round-trip на сервер браузер может запретить запись в буфер
+                ui.button(icon='content_copy') \
+                    .on('click', js_handler=f'() => copyText({json.dumps(contacts.EMAIL)}, "Email скопирован")') \
+                    .props('flat round size=sm aria-label="Скопировать email"') \
+                    .classes('copy-btn icon-btn')
 
-                # Правая колонка: Форма
-                with ui.card().classes('p-6 rounded-xl bg-dark-blue'):
-                    with ui.column().classes('gap-4'):
-                        # Имя и Email в строку
-                        with ui.grid(columns=2).classes('gap-4'):
-                            ui.input(placeholder='Имя').props(
-                                'outlined dense color=white input-class=text-white'
-                            ).classes('bg-gray-800 text-white rounded-md')
+            card(contacts.PHONE_HREF, 'call', 'Телефон', contacts.PHONE, svg=False)
+            card(contacts.GITHUB, icons.GITHUB, 'GitHub', contacts.GITHUB_HANDLE)
+            card(contacts.VK, icons.VK, 'ВКонтакте', contacts.VK_HANDLE)
 
-                            ui.input(placeholder='Email').props(
-                                'type=email outlined dense color=white input-class=text-white'
-                            ).classes('bg-gray-800 text-white rounded-md')
-
-                        # Тема
-                        ui.input(placeholder='Тема').props(
-                            'outlined dense color=white input-class=text-white'
-                        ).classes('w-full bg-gray-800 text-white rounded-md')
-
-                        # Сообщение
-                        ui.textarea(placeholder='Сообщение').props(
-                            'rows=5 outlined dense color=white input-class=text-white'
-                        ).classes('w-full bg-gray-800 text-white rounded-md')
-
-                        # Кнопка
-                        with ui.row().classes('justify-end mt-4'):
-                            ui.button('Отправить сообщение', icon='send', color="flat").classes(
-                                'bg-coral hover:bg-burgundy text-white px-6 py-2')
-
-
-def contact_detail(icon: str, title: str, value: str, link: str = None):
-    with ui.row().classes('items-start gap-4 py-3'):
-        ui.icon(icon).classes('text-coral text-3xl')
-        with ui.column().classes('gap-0'):
-            ui.label(title).classes('text-base font-medium text-white')
-            if link:
-                ui.link(value, link).classes('text-gray-300 hover:text-coral text-sm')
-            else:
-                ui.label(value).classes('text-gray-300 text-sm')
+        with ui.element('div').classes('flex items-center gap-2 mt-6 muted reveal'):
+            ui.icon('location_on')
+            ui.label(contacts.LOCATION)

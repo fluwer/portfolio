@@ -1,24 +1,33 @@
-from nicegui import ui, app
-from components.header import create_header
+import os
+
+from nicegui import app, ui
+
 from components.footer import create_footer
-from pages import home, projects, skills, contact
+from components.header import create_header
+from pages import contact, home, projects, skills, sound
+from theme import apply_theme
 
 app.add_static_files(url_path='/assets', local_directory='assets')
-ui.add_head_html('<title>Мой Портфолио</title>')
-ui.add_head_html('<meta name="viewport" content="width=device-width, initial-scale=1">')
-ui.add_head_html('<link rel="stylesheet" href="/assets/css/custom.css">')
 
-# Основной контейнер
-with ui.column().classes('w-full min-h-screen relative'):
+
+@ui.page('/')
+def index():
+    apply_theme()
     create_header()
-
-    with ui.column().classes(
-            'w-full p-4 pt-6 flex-1 items-center justify-center'):
+    with ui.element('main'):
         home.content()
         projects.content()
         skills.content()
+        sound.content()
         contact.content()
-
     create_footer()
 
-ui.run(title="Портфолио", dark=False, reload=False)
+
+ui.run(
+    title='Ренат Аюпов — портфолио',
+    favicon='assets/images/logo.png',
+    dark=True,
+    language='ru',
+    port=int(os.getenv('PORT', 8080)),
+    reload=False,
+)

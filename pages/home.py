@@ -1,16 +1,48 @@
 from nicegui import ui
 
+from components.link import link
+from data import contacts
+from data.projects import projects
+from theme import asset
+
+
+def plural(n: int, one: str, few: str, many: str) -> str:
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return few
+    return many
+
 
 def content():
-    with ui.element('section').props('id=home').classes('py-10 w-50% rounded'):
-        with ui.row().classes('items-center gap-16'):
-            with ui.column().classes('max-w-md'):
-                ui.label('Привет, я Ренат!').classes('text-4xl font-bold mb-4 text-coral')
-                ui.markdown(
-                    """Fullstack разработчик с 5+ годами опыта в C# и Python. Специализируюсь на Unity 
-                    и веб-разработке с FastAPI. Создаю масштабируемые игровые и бизнес-приложения, 
-                    интегрирую современные технологии для эффективных решений. В фокусе — веб-разработка
-                    и компьютерные игры."""
-                ).classes('text-base mb-6 text-white')
+    with ui.element('section').props('id=home').classes('hero'):
+        with ui.element('div').classes('container'):
+            with ui.element('div').classes('hero__grid'):
+                with ui.element('div'):
+                    ui.html('<i></i>Открыт к предложениям').classes('hero__status reveal-in')
+                    ui.html('Привет, я <span class="gradient-text">Ренат</span>').classes('h1 reveal-in')
+                    ui.label(
+                        'Fullstack-разработчик с 5+ годами опыта в Python и C#. Делаю бэкенды на FastAPI, '
+                        'Telegram-ботов, бизнес-системы и игры на Unity — от идеи до продакшена.'
+                    ).classes('lead mt-6 reveal-in')
+                    with ui.element('div').classes('hero__actions reveal-in'):
+                        with link('#projects', 'btn btn-accent'):
+                            ui.label('Смотреть проекты')
+                            ui.icon('arrow_downward')
+                        with link(contacts.TELEGRAM, 'btn btn-ghost', new_tab=True):
+                            ui.icon('send')
+                            ui.label('Написать в Telegram')
 
-            ui.image('assets/images/avatar.jpg').classes('w-64 h-64 rounded-full shadow-xl border-4 border-burgundy')
+                ui.html(f'<img src="{asset("images/avatar.webp")}" alt="Ренат Аюпов" width="600" height="600">') \
+                    .classes('hero__avatar')
+
+            count = len(projects)
+            with ui.element('div').classes('facts'):
+                for value, label in (
+                        ('5+', 'лет коммерческой разработки'),
+                        (str(count), plural(count, 'проект', 'проекта', 'проектов') + ' в портфолио'),
+                        ('3', 'языка: Python, C#, Java'),
+                ):
+                    with ui.element('div').classes('fact glass reveal'):
+                        ui.label(value).classes('fact__value gradient-text')
+                        ui.label(label).classes('fact__label')
