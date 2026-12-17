@@ -19,7 +19,7 @@ def content():
         with ui.element('div').classes('container'):
             with ui.element('div').classes('hero__grid'):
                 with ui.element('div'):
-                    ui.html('<i></i>Открыт к предложениям').classes('hero__status reveal-in')
+                    ui.html('<i></i>Открыт к интересным предложениям').classes('hero__status reveal-in')
                     ui.html('Привет, я <span class="gradient-text">Ренат</span>').classes('h1 reveal-in')
                     ui.label(
                         'Fullstack-разработчик с 5+ годами опыта в Python и C#. Делаю бэкенды на FastAPI, '
@@ -41,7 +41,7 @@ def content():
                 for value, label in (
                         ('5+', 'лет коммерческой разработки'),
                         (str(count), plural(count, 'проект', 'проекта', 'проектов') + ' в портфолио'),
-                        ('3', 'языка: Python, C#, Java'),
+                        ('5', 'языка: Python, C#, Java, JS, TS'),
                 ):
                     with ui.element('div').classes('fact glass reveal'):
                         ui.label(value).classes('fact__value gradient-text')
