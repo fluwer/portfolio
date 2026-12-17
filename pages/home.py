@@ -23,7 +23,7 @@ def content():
                     ui.html('Привет, я <span class="gradient-text">Ренат</span>').classes('h1 reveal-in')
                     ui.label(
                         'Fullstack-разработчик с 5+ годами опыта в Python и C#. Делаю бэкенды на FastAPI, '
-                        'Telegram-ботов, бизнес-системы и игры на Unity — от идеи до продакшена.'
+                        'Telegram-ботов, бизнес-системы и игры на Unity.'
                     ).classes('lead mt-6 reveal-in')
                     with ui.element('div').classes('hero__actions reveal-in'):
                         with link('#projects', 'btn btn-accent'):
@@ -41,7 +41,7 @@ def content():
                 for value, label in (
                         ('5+', 'лет коммерческой разработки'),
                         (str(count), plural(count, 'проект', 'проекта', 'проектов') + ' в портфолио'),
-                        ('5', 'языка: Python, C#, Java, JS, TS'),
+                        ('5', 'языков: Python, C#, Java, JS, TS'),
                 ):
                     with ui.element('div').classes('fact glass reveal'):
                         ui.label(value).classes('fact__value gradient-text')

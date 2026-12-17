@@ -24,7 +24,7 @@ def index():
 
 
 ui.run(
-    title='Ренат Аюпов — портфолио',
+    title='Ренат Аюпов, портфолио',
     favicon='assets/images/logo.png',
     dark=True,
     language='ru',

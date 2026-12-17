@@ -26,10 +26,10 @@ def content():
 
     @ui.refreshable
     def grid():
+        visible = [p for p in projects if state['category'] in (None, p.category)]
         with ui.element('div').classes('projects-grid'):
-            for project in projects:
-                if state['category'] in (None, project.category):
-                    create_project_card(project)
+            for project in visible:
+                create_project_card(project, visible)
 
     def select(category: Category | None):
         state['category'] = category

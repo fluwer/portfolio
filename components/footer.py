@@ -23,5 +23,5 @@ def socials():
 def create_footer():
     with ui.element('footer').classes('footer'):
         with ui.element('div').classes('container footer__row'):
-            ui.label(f'© {date.today().year} Ренат Аюпов · Сделано на Python и NiceGUI')
+            ui.label(f'© {date.today().year} Ренат Аюпов')
             socials()

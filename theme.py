@@ -16,7 +16,7 @@ def asset(path: str) -> str:
 def apply_theme():
     ui.colors(primary='#f2775d', secondary='#7d4e78', accent='#ffb39a', positive='#4ade80', dark='#09090d')
     ui.add_head_html(f'''
-        <meta name="description" content="Ренат Аюпов — fullstack-разработчик: Python, FastAPI, C#, Unity. Портфолио проектов.">
+        <meta name="description" content="Ренат Аюпов, fullstack-разработчик. Python, FastAPI, C#, Unity.">
         <meta name="theme-color" content="#09090d">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

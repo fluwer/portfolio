@@ -8,7 +8,7 @@ from utils.images import size, thumb
 
 def gallery(images: list[str], title: str):
     """Галерея: главное фото, лента миниатюр и полноэкранный просмотр (логика — assets/js/app.js)."""
-    items = [{'src': src, 'width': size(src)[0], 'height': size(src)[1], 'alt': f'{title} — {i}'}
+    items = [{'src': src, 'width': size(src)[0], 'height': size(src)[1], 'alt': f'{title}, фото {i}'}
              for i, src in enumerate(images, start=1)]
     thumbs = ''.join(
         f'<button type="button" class="gallery__thumb{" is-active" if i == 0 else ""}" data-gallery-thumb="{i}" '

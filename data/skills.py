@@ -10,5 +10,5 @@ SKILLS = [
     ('cloud', 'DevOps', ['Docker', 'Kubernetes', 'Git', 'GitHub / GitLab', 'CI/CD', 'Grafana', 'Dozzle', 'n8n']),
     ('palette', 'Дизайн и звук', ['Figma', 'Photoshop', 'FL Studio']),
     ('groups', 'Процессы', ['Agile', 'Scrum']),
-    ('translate', 'Языки', ['Русский — родной', 'English — B2']),
+    ('translate', 'Языки', ['Русский (родной)', 'English (B2)']),
 ]

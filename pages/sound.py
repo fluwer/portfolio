@@ -18,5 +18,5 @@ def content():
                 ui.icon('north_east')
         with ui.element('div').classes('tracks'):
             for track_id, title in TRACKS:
-                ui.html(f'<iframe title="Fluwer — {title}" loading="lazy" allow="autoplay" '
+                ui.html(f'<iframe title="Fluwer, {title}" loading="lazy" allow="autoplay" '
                         f'src="{PLAYER.format(id=track_id)}"></iframe>').classes('track glass reveal')

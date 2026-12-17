@@ -565,69 +565,115 @@ a {
 
 .project-card:hover .project-card__more .material-icons { transform: translateX(4px); }
 
-/* ============ Project dialog ============ */
-.project-dialog .q-dialog__backdrop {
-    background: rgba(5, 5, 8, 0.72) !important;
-    backdrop-filter: blur(6px);
-}
-
-.project-dialog__card {
-    width: min(1080px, 100vw - 32px) !important;
-    max-width: none !important;
-    max-height: calc(100dvh - 32px) !important;
+/* ============ Project view (полноэкранное окно) ============ */
+.project-dialog .q-dialog__inner {
     padding: 0 !important;
-    border-radius: var(--radius-lg) !important;
-    background: #111117 !important;
-    border: 1px solid var(--border);
-    box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.9) !important;
-    color: var(--text);
-    overflow: auto;
-    gap: 0 !important;
 }
 
-.project-dialog__top {
+.project-view {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+        radial-gradient(60vmax 40vmax at 10% -10%, rgba(242, 119, 93, 0.14), transparent 60%),
+        radial-gradient(50vmax 40vmax at 100% 10%, rgba(125, 78, 120, 0.16), transparent 62%),
+        var(--bg);
+    color: var(--text);
+}
+
+.project-view__top {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    width: 100%;
-    padding: 14px 16px 14px 28px;
-    background: rgba(17, 17, 23, 0.86);
-    backdrop-filter: blur(14px);
+    padding: 12px var(--gutter);
+    background: rgba(9, 9, 13, 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
     border-bottom: 1px solid var(--border);
 }
 
-.project-dialog__content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 32px;
-    width: 100%;
-    padding: 24px 28px 32px;
+.project-view__title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
 }
 
-.project-dialog__content > :first-child {
+.project-view__title .h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-view__controls {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-view__counter {
+    margin-right: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.project-view__close {
+    margin-left: 8px;
+}
+
+.project-view__container {
+    max-width: calc(1400px + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: 24px var(--gutter) 64px;
+}
+
+.project-view .gallery__stage {
+    aspect-ratio: auto;
+    height: clamp(280px, 65vh, 860px);
+}
+
+.project-view .gallery__thumb {
+    width: 140px;
+}
+
+.project-view__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.project-view__main .prose {
+    max-width: 72ch;
+    font-size: 17px;
+}
+
+.project-view__aside {
     position: sticky;
     top: 96px;
     align-self: start;
-}
-
-.project-dialog__aside {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
 }
 
-.project-dialog__links {
+.project-view__links {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-.project-dialog__label {
-    margin-bottom: 10px;
+.project-view__label {
+    margin-bottom: 12px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -644,22 +690,45 @@ a {
 }
 
 @media (max-width: 860px) {
-    .project-dialog__card {
-        width: 100vw !important;
-        max-height: 100dvh !important;
-        height: 100dvh;
-        border-radius: 0 !important;
+    .project-view__container {
+        padding-top: 16px;
     }
 
-    .project-dialog__content > :first-child { position: static; }
-
-    .project-dialog__content {
-        grid-template-columns: 1fr;
-        padding: 16px var(--gutter) 32px;
-        gap: 24px;
+    .project-view .gallery__stage {
+        aspect-ratio: 16 / 10;
+        height: auto;
     }
 
-    .project-dialog__top { padding-left: var(--gutter); }
+    .project-view .gallery__thumb {
+        width: 96px;
+    }
+
+    .project-view__body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 24px;
+    }
+
+    .project-view__aside {
+        position: static;
+        order: -1;
+    }
+
+    .project-view__main .prose {
+        font-size: 16px;
+    }
+
+    .project-view__counter {
+        display: none;
+    }
+
+    .project-view__controls {
+        gap: 4px;
+    }
+
+    .project-view__close {
+        margin-left: 4px;
+    }
 }
 
 /* Markdown в описании проекта */
@@ -1117,20 +1186,4 @@ a {
     .filters::-webkit-scrollbar { display: none; }
 
     .filter { flex: 0 0 auto; }
-}
-
-/* На телефоне диалог проекта — на весь экран */
-@media (max-width: 860px) {
-    .project-dialog .q-dialog__inner {
-        padding: 0 !important;
-    }
-
-    .project-dialog .project-dialog__card {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-
-    .project-dialog__content {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }

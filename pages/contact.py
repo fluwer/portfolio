@@ -16,8 +16,8 @@ def card(href: str, icon: str, label: str, value: str, *, primary: bool = False,
         ui.html('<span class="material-icons">north_east</span>').classes('contact-card__arrow')
         with ui.element('div'):
             if primary:
-                ui.label('Быстрее всего — в Telegram').classes('h3 mb-3')
-                ui.label('Обсудим задачу, сроки и формат работы. Обычно отвечаю в течение дня.') \
+                ui.label('Пишите в Telegram').classes('h3 mb-3')
+                ui.label('Обсудим задачу, сроки и формат работы.') \
                     .classes('muted mb-6 max-w-[36ch]')
             ui.label(label).classes('contact-card__label')
             ui.label(value).classes('contact-card__value')
@@ -25,7 +25,7 @@ def card(href: str, icon: str, label: str, value: str, *, primary: bool = False,
 
 def content():
     with section('contact'):
-        section_head('Контакты', 'Давайте сделаем что-нибудь классное')
+        section_head('Контакты', 'Связаться со мной')
         with ui.element('div').classes('contact-grid'):
             card(contacts.TELEGRAM, icons.TELEGRAM, 'Telegram', contacts.TELEGRAM_HANDLE, primary=True)
 
