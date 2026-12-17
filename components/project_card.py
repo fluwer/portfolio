@@ -84,6 +84,10 @@ def open_project(projects: list[ProjectSchema], index: int):
                             for tech in project.technologies:
                                 ui.label(tech).classes('chip chip--accent')
 
+        # Галерея занимает первый экран: подсказываем, что ниже есть описание (логика — app.js)
+        ui.html('<button type="button" class="scroll-hint" data-scroll-hint>'
+                'Описание <span class="material-icons">arrow_downward</span></button>')
+
     with ui.dialog().props('maximized transition-show="slide-up" transition-hide="slide-down"') \
             .classes('project-dialog') as dialog, ui.element('div').classes('project-view'):
         view()

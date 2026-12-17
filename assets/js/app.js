@@ -65,6 +65,13 @@ window.addEventListener('keyup', event => {
     if (lightboxOpen && event.key === 'Escape') event.stopPropagation();
 }, true);
 
+// Прячем плашку «Описание», когда окно проекта прокрутили вниз (scroll не всплывает — ловим на захвате)
+document.addEventListener('scroll', event => {
+    const view = event.target;
+    if (!(view instanceof Element) || !view.classList.contains('project-view')) return;
+    view.querySelector('.scroll-hint')?.classList.toggle('is-hidden', view.scrollTop > 80);
+}, {capture: true, passive: true});
+
 /* ---------- Галерея в карточке проекта ---------- */
 function state(gallery) {
     return {
@@ -100,6 +107,20 @@ function openFull(gallery) {
 }
 
 document.addEventListener('click', event => {
+    // Плашка «Описание» в окне проекта: прокрутка к тексту
+    if (event.target.closest('[data-scroll-hint]')) {
+        document.querySelector('.project-view__body')?.scrollIntoView({behavior: 'smooth'});
+        return;
+    }
+
+    // Сетка живых фото: клик сразу открывает полноэкранный просмотр
+    const tile = event.target.closest('.photo-grid [data-photo-index]');
+    if (tile) {
+        const items = JSON.parse(tile.closest('.photo-grid').dataset.photos);
+        openLightbox(items, Number(tile.dataset.photoIndex));
+        return;
+    }
+
     const gallery = event.target.closest('.gallery');
     if (!gallery) return;
     const {index} = state(gallery);

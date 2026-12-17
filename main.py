@@ -4,7 +4,7 @@ from nicegui import app, ui
 
 from components.footer import create_footer
 from components.header import create_header
-from pages import contact, home, projects, skills, sound
+from pages import about, contact, home, projects, skills, sound
 from theme import apply_theme
 
 app.add_static_files(url_path='/assets', local_directory='assets')
@@ -16,6 +16,7 @@ def index():
     create_header()
     with ui.element('main'):
         home.content()
+        about.content()
         projects.content()
         skills.content()
         sound.content()

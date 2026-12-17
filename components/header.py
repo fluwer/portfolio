@@ -4,7 +4,7 @@ from components.link import link
 from data import contacts
 
 NAV = [
-    ('home', 'Обо мне'),
+    ('about', 'Обо мне'),
     ('projects', 'Проекты'),
     ('skills', 'Навыки'),
     ('sound', 'Музыка'),
