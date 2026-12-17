@@ -24,4 +24,19 @@ def apply_theme():
         <link rel="stylesheet" href="{PHOTOSWIPE_CSS}">
         <link rel="stylesheet" href="{asset('css/app.css')}">
         <script type="module" src="{asset('js/app.js')}"></script>
+        <script type="module" src="{asset('js/winter.js')}"></script>
+        <script>{WINTER_INIT}</script>
     ''')
+
+
+# Ставит класс winter до отрисовки, чтобы лампочки не «вспыхивали» после загрузки.
+# Выбор посетителя хранится в localStorage; если его нет — зима с декабря по февраль.
+WINTER_INIT = '''
+(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('winter'); } catch {}
+    const month = new Date().getMonth();
+    const on = saved === null ? (month === 11 || month <= 1) : saved === '1';
+    document.documentElement.classList.toggle('winter', on);
+})();
+'''

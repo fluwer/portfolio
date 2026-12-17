@@ -1,0 +1,6 @@
+# Домен берётся из переменной DOMAIN (файл .env). С настоящим доменом Caddy сам
+# получает и продлевает HTTPS-сертификат Let's Encrypt; для localhost выпускает свой.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

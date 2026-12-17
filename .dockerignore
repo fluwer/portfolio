@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.vscode
+.claude
+.venv
+.nicegui
+**/__pycache__
+**/*.pyc
+assets/images/_src
+.env
+.env.example
+docker-compose.yml
+Caddyfile
+README.md

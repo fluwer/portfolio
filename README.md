@@ -25,9 +25,51 @@ components/          шапка, футер, карточка проекта, г
 pages/               секции страницы
 assets/css/app.css   все стили (токены цвета — в :root)
 assets/js/app.js     навигация, галерея, лайтбокс, копирование
-assets/images/       аватар, логотип, projects/<slug>/NN.webp + manifest.json
+assets/js/winter.js  зимняя атмосфера: гирлянды и снег
+assets/images/       аватар, favicon.svg, projects/<slug>/NN.webp + manifest.json
 scripts/             конвертер картинок
+Dockerfile, docker-compose.yml, Caddyfile   деплой на свой сервер
 ```
+
+## Деплой на свой сервер (Windows + Docker)
+
+Сайт работает в контейнере `app`, перед ним стоит Caddy: принимает 80/443, сам получает
+и продлевает HTTPS-сертификат Let's Encrypt.
+
+1. **Домен.** В DNS домена создайте A-запись на IP сервера.
+2. **Порты.** В PowerShell от администратора откройте 80 и 443 в брандмауэре Windows:
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "Portfolio HTTP/HTTPS" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow
+   ```
+
+   ```powershell
+   New-NetFirewallRule -DisplayName "Portfolio HTTP/3" -Direction Inbound -Protocol UDP -LocalPort 443 -Action Allow
+   ```
+
+   Если сервер за роутером, пробросьте на него порты 80 и 443.
+3. **Docker Desktop.** Должен работать с Linux-контейнерами. В настройках включите
+   «Start Docker Desktop when you sign in», иначе после перезагрузки сайт поднимется,
+   только когда кто-то войдёт в Windows.
+4. **Запуск.**
+
+   ```powershell
+   git clone https://github.com/fluwer/portfolio.git
+   cd portfolio
+   copy .env.example .env
+   ```
+
+   В `.env` впишите свой домен, затем:
+
+   ```powershell
+   docker compose up -d --build
+   ```
+
+5. **Обновление** после `git push`: `git pull`, затем `docker compose up -d --build`.
+   Логи: `docker compose logs -f`.
+
+Без домена (`DOMAIN=localhost`) сайт откроется на https://localhost с самоподписанным
+сертификатом. Так удобно проверить сборку локально.
 
 ## Как добавить проект
 

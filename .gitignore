@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 .nicegui/
 assets/images/_src/
+.env

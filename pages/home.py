@@ -22,8 +22,9 @@ def content():
                     ui.html('<i></i>Открыт к интересным предложениям').classes('hero__status reveal-in')
                     ui.html('Привет, я <span class="gradient-text">Ренат</span>').classes('h1 reveal-in')
                     ui.label(
-                        'Fullstack-разработчик с 5+ годами опыта в Python и C#. Делаю бэкенды на FastAPI, '
-                        'Telegram-ботов, бизнес-системы и игры на Unity.'
+                        'Fullstack-разработчик. Делаю бэкенды на FastAPI, '
+                        'Telegram-ботов, бизнес-системы и игры на Unity. '
+                        'Давай знакомиться?'
                     ).classes('lead mt-6 reveal-in')
                     with ui.element('div').classes('hero__actions reveal-in'):
                         with link('#projects', 'btn btn-accent'):
