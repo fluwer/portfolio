@@ -37,6 +37,6 @@ def content():
         grid.refresh()
 
     with section('projects'):
-        with section_head('Портфолио', 'Избранные проекты'):
+        with section_head('Портфолио', 'Мои проекты', 'Ниже проекты, в которых я принимал участие.'):
             filter_bar()
         grid()

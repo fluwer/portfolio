@@ -16,7 +16,7 @@ def card(href: str, icon: str, label: str, value: str, *, primary: bool = False,
         ui.html('<span class="material-icons">north_east</span>').classes('contact-card__arrow')
         with ui.element('div'):
             if primary:
-                ui.label('Пишите в Telegram').classes('h3 mb-3')
+                ui.label('Пиши в Telegram').classes('h3 mb-3')
                 ui.label('Обсудим задачу, сроки и формат работы.') \
                     .classes('muted mb-6 max-w-[36ch]')
             ui.label(label).classes('contact-card__label')

@@ -12,7 +12,7 @@ PLAYER = ('https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tra
 
 def content():
     with section('sound'):
-        with section_head('Саунд-дизайн', 'Музыка для игр'):
+        with section_head('Саунд-дизайн', 'Музыка для игр', 'Ещё я иногда пишу музыку.'):
             with link(contacts.SOUNDCLOUD, 'btn btn-ghost', new_tab=True):
                 ui.label('Все треки на SoundCloud')
                 ui.icon('north_east')

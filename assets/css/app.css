@@ -123,6 +123,10 @@ a {
     margin-bottom: clamp(28px, 4vw, 48px);
 }
 
+.section-head__text {
+    margin-top: 14px;
+}
+
 .eyebrow {
     display: inline-flex;
     align-items: center;
